@@ -1,5 +1,8 @@
 version: 0.0.2
 type: plugin
+tags:
+  - social
+  - search
 author: onefeedapi
 name: onefeedapi
 label:
