@@ -1,0 +1,30 @@
+identity:
+  author: onefeedapi
+  name: onefeedapi
+  label:
+    en_US: OneFeedAPI
+    zh_Hans: OneFeedAPI 社媒研究
+  description:
+    en_US: Inspect prices and query one page of public social data with a USD cap.
+    zh_Hans: 查询接口价格，按美元限价获取一页公开社媒数据。
+  icon: icon.svg
+  tags:
+  - social
+  - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: API key
+      zh_Hans: 密钥
+    help:
+      en_US: Use a dedicated key
+      zh_Hans: 创建专用密钥
+    url: https://onefeedapi.com/console/
+tools:
+- tools/describe_api.yaml
+- tools/fetch_page.yaml
+extra:
+  python:
+    source: provider/onefeedapi.py

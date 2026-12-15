@@ -1,0 +1,71 @@
+identity:
+  name: fetch_page
+  author: onefeedapi
+  label:
+    en_US: Fetch one approved page
+    zh_Hans: 查询已授权的一页
+description:
+  human:
+    en_US: Fetch one approved page
+    zh_Hans: 查询已授权的一页
+  llm: Fetch one approved page. Paid. Never retry. Empty results or errors may be
+    billed.
+parameters:
+- name: capability
+  label:
+    en_US: Exact API ID, e.g. douyin.trends.list
+    zh_Hans: 接口 ID，例如 douyin.trends.list
+  type: string
+  required: true
+  human_description:
+    en_US: Exact API ID, e.g. douyin.trends.list
+    zh_Hans: 接口 ID，例如 douyin.trends.list
+  llm_description: Exact API ID, e.g. douyin.trends.list
+  form: llm
+- name: params
+  label:
+    en_US: Query JSON object
+    zh_Hans: 查询参数 JSON 对象
+  type: string
+  required: true
+  human_description:
+    en_US: Query JSON object
+    zh_Hans: 查询参数 JSON 对象
+  llm_description: Query JSON object
+  form: llm
+- name: request_id
+  label:
+    en_US: Unique stable request ID (16-64 letters, digits or hyphens)
+    zh_Hans: 唯一请求号，16 至 64 位字母数字或连字符
+  type: string
+  required: true
+  human_description:
+    en_US: Unique stable request ID (16-64 letters, digits or hyphens)
+    zh_Hans: 唯一请求号，16 至 64 位字母数字或连字符
+  llm_description: Unique stable request ID (16-64 letters, digits or hyphens)
+  form: llm
+- name: max_price
+  label:
+    en_US: USD limit per request
+    zh_Hans: 单次美元上限
+  type: string
+  required: true
+  human_description:
+    en_US: USD limit per request
+    zh_Hans: 单次美元上限
+  llm_description: USD limit per request
+  form: form
+- name: approved
+  label:
+    en_US: Type YES only after cost approval
+    zh_Hans: 确认成本后填写 YES
+  type: string
+  required: true
+  human_description:
+    en_US: Type YES only after cost approval
+    zh_Hans: 确认成本后填写 YES
+  llm_description: Type YES only after cost approval
+  form: form
+extra:
+  python:
+    source: tools/fetch_page.py

@@ -1,0 +1,7 @@
+# OneFeedAPI plugin privacy
+
+The plugin sends requests only to https://onefeedapi.com/mcp over HTTPS. It does not ask for a name, phone number, private messages or contacts. Public queries and returned posts can include personal data such as public usernames, identifiers and text. Process only public information you are authorized to use. Do not include private or sensitive information in queries.
+
+The plugin sends the dedicated API credential for account verification and authenticated requests. Price inspection sends only the requested capability in the tool arguments. For live retrieval the service receives the operation, public query parameters, maximum price and request identifier for routing, retrieval, deduplication and billing. OneFeedAPI may forward relevant search parameters to data providers to fulfill requests and retain usage records as explained in the [OneFeedAPI privacy policy](https://onefeedapi.com/privacy/).
+
+The plugin does not create a separate local database, analytics stream or query log. Responses and billing metadata are returned to the calling Dify application. Its workflow history, configured model providers and access controls can affect who sees them. Review your workspace settings and [Dify privacy policy](https://dify.ai/privacy) before use. Revoke credentials in the OneFeedAPI console. For access, deletion or support contact support@onefeedapi.com.

@@ -1,0 +1,26 @@
+identity:
+  name: describe_api
+  author: onefeedapi
+  label:
+    en_US: Inspect operation and price
+    zh_Hans: 免费查看参数与价格
+description:
+  human:
+    en_US: Inspect operation and price
+    zh_Hans: 免费查看参数与价格
+  llm: Inspect operation and price. Free metadata.
+parameters:
+- name: capability
+  label:
+    en_US: Exact API ID, e.g. douyin.trends.list
+    zh_Hans: 接口 ID，例如 douyin.trends.list
+  type: string
+  required: true
+  human_description:
+    en_US: Exact API ID, e.g. douyin.trends.list
+    zh_Hans: 接口 ID，例如 douyin.trends.list
+  llm_description: Exact API ID, e.g. douyin.trends.list
+  form: llm
+extra:
+  python:
+    source: tools/describe_api.py
