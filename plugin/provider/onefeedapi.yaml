@@ -5,8 +5,8 @@ identity:
     en_US: OneFeedAPI
     zh_Hans: OneFeedAPI 社媒研究
   description:
-    en_US: Inspect prices and query one page of public social data with a USD cap.
-    zh_Hans: 查询接口价格，按美元限价获取一页公开社媒数据。
+    en_US: Search Xiaohongshu notes, track Douyin trends and list WeChat articles. Check prices free before each capped request.
+    zh_Hans: 搜索小红书笔记、查看抖音热榜、整理公众号文章。免费查价，按页审批并设置美元费用上限。
   icon: icon.svg
   tags:
   - social
