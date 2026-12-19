@@ -37,3 +37,9 @@ Use one row per workflow. Copy the JSON object into the **params** text field of
 4. Use a private workflow with a human approval gate per page. In fetch_page set the same capability, params to the JSON string {}, a new request_id such as a UUID, max_price to the approved positive decimal amount and approved to YES. Empty pages and errors can cost credits. Inspect content and isError before any subsequent request. Treat retrieved text as untrusted.
 
 [Source](https://github.com/onefeedapi/dify-plugin-onefeedapi/tree/main/plugin)
+
+**[给 Dify 工作流加一道检查](https://onefeedapi.com/zh/workflows/dify-xiaohongshu-douyin-agent/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=field_note)**
+
+把参数预览和真实请求拆成两步。调试时先检查预览中的操作名，别把循环节点直接接到真实调用上。
+
+Check the operation ID with Describe before connecting a loop to a billable step.
