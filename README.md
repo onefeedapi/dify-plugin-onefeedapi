@@ -6,6 +6,21 @@ Build a social research workflow from one page of public data. Inspect a request
 
 After setup, add **Inspect operation and price** (`describe_api`) to a workflow. Set `capability` to `douyin.trends.list`. Run this node alone to inspect parameters and prices. It returns metadata, not a live ranking.
 
+## From Apify exports to Dify · 导出后直接分析
+
+[OneFeedAPI on Dify](https://marketplace.dify.ai/plugin/onefeedapi/onefeedapi) · [接口与计费](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-offline)
+
+Download one workflow below, import the YAML as a Dify DSL and leave `payload` blank for a fictional example. The code node has no network requests, model dependency or credentials. Running a hosted workspace may incur platform charges. These workflows work independently of the plugin.
+
+| Existing dataset | Download DSL | How to read the report |
+| --- | --- | --- |
+| [RedNote comments](https://apify.com/onefeedapi/xiaohongshu-comment-export) | [小红书评论高频问句](https://raw.githubusercontent.com/onefeedapi/dify-plugin-onefeedapi/main/workflows/rednote-faq.yml) | The example has four rows. One repeats a comment ID. Two distinct comments ask the same question. The count measures comments, not people. |
+| [WeChat articles](https://apify.com/onefeedapi/wechat-official-account-articles) | [公众号文章阅读清单](https://raw.githubusercontent.com/onefeedapi/dify-plugin-onefeedapi/main/workflows/wechat-reading-list.yml) | Three sample rows become one link. One duplicates a URL and one uses another host. The workflow preserves query strings and removes fragments. |
+
+在 Dify 导入 DSL，留空运行，确认 `demo` 为 true。再从 Apify 已有的 Dataset 导出 JSON 数组，或使用 OneFeedAPI 已保存的 data.items 响应。粘贴脱敏内容到 payload，避免使用包含密钥、用户身份或私人链接的原始数据。云工作区可能保存运行记录。预览模式的 OUTPUT 只有价格信息，无法用于分析。
+
+问句模板读取 text 或 content，对中英文问号和常用疑问词做规则匹配。含义相近而措辞不同的提问会分开计数。阅读清单读取 title 和 url、link 或 article_url，只保留 mp.weixin.qq.com 的文章链接。结果最多显示 15 项，不会自动翻页。两份模板都不会打开链接。
+
 ## Three workflows
 
 Use one row per workflow. Copy the JSON object into the **params** text field of **Fetch one approved page** (`fetch_page`). Replace the example account ID with a public ID before use.

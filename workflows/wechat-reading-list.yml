@@ -1,0 +1,115 @@
+kind: app
+version: 0.3.0
+dependencies: []
+app:
+  name: OneFeedAPI · 公众号文章阅读清单
+  description: 只保留有标题的微信文章链接，去掉片段并按原顺序去重，最多展示 15 条。 留空试用虚构数据。
+  mode: workflow
+  icon: 📊
+  icon_background: '#D9FDF1'
+  use_icon_as_answer_icon: false
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 80
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: start
+        title: Input
+        desc: ''
+        selected: false
+        variables:
+        - label: OneFeedAPI JSON (optional)
+          variable: payload
+          type: paragraph
+          required: false
+          max_length: 65535
+    - id: '2'
+      type: custom
+      position:
+        x: 400
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: code
+        title: Analyze
+        desc: ''
+        selected: false
+        code_language: javascript
+        code: "function analyze(rows) {\n  const links=new Set(), articles=[];\n \
+          \ let duplicates=0, skipped=0;\n  for (const r of rows) {\n    const link=[r.url,r.link,r.article_url].find(v=>typeof\
+          \ v==='string' && /^https:\\/\\/mp\\.weixin\\.qq\\.com\\/s(?:\\/|\\?)[^\\\
+          s<>]+$/i.test(v));\n    if (!link || typeof r.title!=='string' || !r.title.trim())\
+          \ { skipped++; continue; }\n    const url=link.split('#')[0];\n    if(links.has(url))\
+          \ { duplicates++; continue; }\n    links.add(url);\n    articles.push({title:r.title.trim().slice(0,100),url});\n\
+          \  }\n  return {duplicates,skipped,unique:links.size,reading_list:articles.slice(0,15)};\n\
+          }\nfunction main({payload}) {\n  const demo = !payload?.trim();\n  const\
+          \ input = demo ? [{\"title\": \"虚构文章\", \"url\": \"https://mp.weixin.qq.com/s/demo#read\"\
+          }, {\"title\": \"重复\", \"url\": \"https://mp.weixin.qq.com/s/demo\"}, {\"\
+          title\": \"未知来源\", \"url\": \"https://example.org\"}] : JSON.parse(payload);\n\
+          \  if (input?.code && input.code !== 'ok') throw Error('Check the original\
+          \ API error first.');\n  const rows = Array.isArray(input) ? input : input?.data?.items;\n\
+          \  if (!Array.isArray(rows) || rows.some(x => !x || typeof x !== 'object'\
+          \ || Array.isArray(x))) throw Error('Expected a JSON array or data.items');\n\
+          \  const result = analyze(rows);\n  return {report: JSON.stringify({demo,\
+          \ received: rows.length, ...result}, null, 2)};\n}\n"
+        variables:
+        - variable: payload
+          value_selector:
+          - '1'
+          - payload
+        outputs:
+          report:
+            type: string
+            children: null
+    - id: '3'
+      type: custom
+      position:
+        x: 720
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: end
+        title: Output
+        desc: ''
+        selected: false
+        outputs:
+        - variable: report
+          value_selector:
+          - '2'
+          - report
+    edges:
+    - id: 1-to-2
+      type: custom
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+    - id: 2-to-3
+      type: custom
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

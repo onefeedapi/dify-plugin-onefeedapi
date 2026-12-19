@@ -1,0 +1,118 @@
+kind: app
+version: 0.3.0
+dependencies: []
+app:
+  name: OneFeedAPI · 小红书评论高频问句
+  description: 同一评论 ID 只计一次。按相同问句统计频次，显示前 15 项。 留空试用虚构数据。
+  mode: workflow
+  icon: 📊
+  icon_background: '#D9FDF1'
+  use_icon_as_answer_icon: false
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 80
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: start
+        title: Input
+        desc: ''
+        selected: false
+        variables:
+        - label: OneFeedAPI JSON (optional)
+          variable: payload
+          type: paragraph
+          required: false
+          max_length: 65535
+    - id: '2'
+      type: custom
+      position:
+        x: 400
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: code
+        title: Analyze
+        desc: ''
+        selected: false
+        code_language: javascript
+        code: "function analyze(rows) {\n  const groups = new Map(), ids = new Set();\n\
+          \  let duplicates = 0, missing = 0, questions = 0;\n  for (const r of rows)\
+          \ {\n    if (r.id && ids.has(String(r.id))) { duplicates++; continue; }\n\
+          \    if (r.id) ids.add(String(r.id));\n    const text = [r.text,r.content].find(x\
+          \ => typeof x === 'string' && x.trim())?.trim();\n    if (!text) { missing++;\
+          \ continue; }\n    if (!/[?？]|哪里|怎么|多少|是否|能否|吗[啊呀呢]*$|^(how|where|when|what|can|does|is)\\\
+          b/i.test(text)) continue;\n    const key = text.normalize('NFKC').toLowerCase().replace(/[?？!！。\\\
+          s]+$/gu,'').replace(/\\s+/gu,' ');\n    if (!key) continue;\n    questions++;\n\
+          \    groups.set(key, (groups.get(key)||0)+1);\n  }\n  return {duplicates,\
+          \ missing, questions, distinct:groups.size,\n    faq:[...groups].sort((a,b)=>b[1]-a[1]).slice(0,15).map(([question,count])=>({question:question.slice(0,140),count}))};\n\
+          }\nfunction main({payload}) {\n  const demo = !payload?.trim();\n  const\
+          \ input = demo ? [{\"id\": \"1\", \"text\": \"哪里买？\"}, {\"id\": \"1\", \"\
+          text\": \"哪里买？\"}, {\"id\": \"2\", \"text\": \"哪里买?\"}, {\"id\": \"3\",\
+          \ \"text\": \"好看\"}] : JSON.parse(payload);\n  if (input?.code && input.code\
+          \ !== 'ok') throw Error('Check the original API error first.');\n  const\
+          \ rows = Array.isArray(input) ? input : input?.data?.items;\n  if (!Array.isArray(rows)\
+          \ || rows.some(x => !x || typeof x !== 'object' || Array.isArray(x))) throw\
+          \ Error('Expected a JSON array or data.items');\n  const result = analyze(rows);\n\
+          \  return {report: JSON.stringify({demo, received: rows.length, ...result},\
+          \ null, 2)};\n}\n"
+        variables:
+        - variable: payload
+          value_selector:
+          - '1'
+          - payload
+        outputs:
+          report:
+            type: string
+            children: null
+    - id: '3'
+      type: custom
+      position:
+        x: 720
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: end
+        title: Output
+        desc: ''
+        selected: false
+        outputs:
+        - variable: report
+          value_selector:
+          - '2'
+          - report
+    edges:
+    - id: 1-to-2
+      type: custom
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+    - id: 2-to-3
+      type: custom
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
