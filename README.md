@@ -1,4 +1,18 @@
-# OneFeedAPI for Dify
+# Dify 小红书搜索、抖音热榜与公众号文章工作流 · Search RedNote, read Douyin trends and list WeChat articles in Dify
+
+[中文教程](README.zh-CN.md) · [English guide](README.en.md)
+
+[免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_en)
+
+选题流程先取一页笔记，把标题和链接交给人工筛选。热榜用于发现话题，公众号目录用于追溯文章来源。分支分别保留原始编号，防止不同平台恰好同名的内容被合并。
+
+Send a page of note titles and links to a reviewer. Use the trends branch to discover topics and the article list to trace sources. Keep platform and ID together when merging branches, since unrelated posts can share a title.
+
+| 中文接口文档 | API reference |
+|---|---|
+| [小红书笔记搜索](https://onefeedapi.com/zh/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=reference_zh) | [Xiaohongshu note search](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=reference_en) |
+| [抖音热榜](https://onefeedapi.com/zh/apis/douyin/trends/list/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=reference_zh) | [Douyin hot search board](https://onefeedapi.com/apis/douyin/trends/list/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=reference_en) |
+| [微信公众号文章列表](https://onefeedapi.com/zh/apis/wechat_mp/accounts/articles/list/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=reference_zh) | [WeChat Official Account articles](https://onefeedapi.com/apis/wechat_mp/accounts/articles/list/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=reference_en) |
 
 Build a social research workflow from one page of public data. Inspect a request for free, approve a spending limit, then turn the results into a short brief with sources. This plugin requires a OneFeedAPI account. Live queries use credits.
 
