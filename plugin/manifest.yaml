@@ -1,4 +1,4 @@
-version: 0.0.3
+version: 0.0.4
 type: plugin
 tags:
   - social
@@ -22,7 +22,7 @@ plugins:
   - provider/onefeedapi.yaml
 meta:
   minimum_dify_version: "1.0.0"
-  version: 0.0.3
+  version: 0.0.4
   arch:
   - amd64
   - arm64
