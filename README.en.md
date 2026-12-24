@@ -53,4 +53,4 @@ Use describe_api first. These three tasks show fictional inputs and response exc
 
 Use only public data you are authorized to process. Sample records are fictional. Live calls may incur charges. Review the price and set a budget before requesting another page.
 
-[Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=guide_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=guide_en)
+[Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=guide_en&capability=douyin.trends.list) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=guide_en)

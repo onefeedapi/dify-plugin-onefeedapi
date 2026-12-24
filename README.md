@@ -6,7 +6,7 @@ Search RedNote notes, check Douyin trends or retrieve WeChat articles across 22 
 
 [中文教程](README.zh-CN.md) · [English guide](README.en.md)
 
-[免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_zh) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_en) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_en)
+[免费注册并领取试用额度](https://onefeedapi.com/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_zh&capability=douyin.trends.list) · [查看定价](https://onefeedapi.com/zh/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_zh) · [Sign up for trial credit](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_en&capability=douyin.trends.list) · [Pricing](https://onefeedapi.com/pricing/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi&utm_content=readme_en)
 
 选题流程先取一页笔记，把标题和链接交给人工筛选。热榜用于发现话题，公众号目录用于追溯文章来源。分支分别保留原始编号，防止不同平台恰好同名的内容被合并。
 
