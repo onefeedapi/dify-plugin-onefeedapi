@@ -32,7 +32,21 @@ def execute(tool, p, key):
     if not re.fullmatch(r'[a-z0-9_]+(?:\.[a-z0-9_]+)+', cap):
         raise ValueError('Invalid capability')
     if tool == 'describe_api':
-        return send('describe', {'capability': cap})
+        result = send('describe', {'capability': cap})
+        if result.get('isError'):
+            return result
+        examples = {
+            'douyin.trends.list': {'board': 'hot_search'},
+            'xiaohongshu.notes.search': {'query': 'commuter backpack', 'sort': 'latest'},
+            'wechat_mp.accounts.articles.list': {'id': 'PUBLIC_ACCOUNT_ID', 'tab': 'articles'},
+        }
+        if cap not in examples:
+            return result
+        return {**result, 'setup_example': {
+            'params_json': json.dumps(examples[cap], separators=(',', ':')),
+            'replace_fields': ['id'] if cap.startswith('wechat_mp.') else [],
+            'reference': 'https://onefeedapi.com/apis/' + cap.replace('.', '/') + '/',
+        }}
     if tool != 'fetch_page' or p.get('approved') != 'YES':
         raise ValueError('Explicit approval required')
     limit = p.get('max_price', '')

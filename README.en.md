@@ -1,5 +1,7 @@
 # Search RedNote, read Douyin trends and list WeChat articles in Dify
 
+[Dify Marketplace](https://marketplace.dify.ai/plugin/onefeedapi/onefeedapi) · [WeChat](workflows/wechat-reading-list.yml) · [RedNote FAQ](workflows/rednote-faq.yml) · [MCP setup](https://onefeedapi.com/integrations/dify/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi)
+
 [简体中文](README.zh-CN.md) · [OneFeedAPI](README.md)
 
 Send a page of note titles and links to a reviewer. Use the trends branch to discover topics and the article list to trace sources. Keep platform and ID together when merging branches, since unrelated posts can share a title.

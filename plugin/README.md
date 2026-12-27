@@ -1,10 +1,20 @@
 # OneFeedAPI for Dify
 
+## Choose a starting point
+
+- **WeChat reading list** — [import the workflow](https://github.com/onefeedapi/dify-plugin-onefeedapi/blob/main/workflows/wechat-reading-list.yml). Use an account ID from your own selection. Compare article links before merging posts with identical titles. [Article list parameters](https://onefeedapi.com/apis/wechat_mp/accounts/articles/list/?utm_source=dify&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi).
+- **RedNote FAQ** — [inspect the example](https://github.com/onefeedapi/dify-plugin-onefeedapi/blob/main/workflows/rednote-faq.yml). Check whether the sample covers the questions you intend to summarize before requesting another page. [RedNote comment parameters](https://onefeedapi.com/apis/xiaohongshu/notes/comments/list/?utm_source=dify&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi).
+- **Douyin trend brief** — [review the available boards](https://onefeedapi.com/apis/douyin/trends/list/?utm_source=dify&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi). Keep the board name and collection time with each rank. A zero heat value differs from a missing one.
+
+Both import files use fictional examples when the input is blank. They process existing text without calling the API. Review any separate live retrieval steps before enabling them.
+
 Build a social research workflow from one page of public data. Inspect a request for free, approve a spending limit, then turn the results into a short brief with sources. This plugin requires a OneFeedAPI account. Live queries use credits.
 
 ## Try a free price check
 
 After setup, add **Inspect operation and price** (`describe_api`) to a workflow. Set `capability` to `douyin.trends.list`. Run this node alone to inspect parameters and prices. It returns metadata, not a live ranking.
+
+For the three operations below, a successful price check includes `setup_example.params_json`, a string you can map to the fetch step. Review `replace_fields` first and replace the placeholder account ID if listed. Use `reference` to review the exact parameters. The example never supplies approval, credentials or a budget.
 
 ## Three workflows
 

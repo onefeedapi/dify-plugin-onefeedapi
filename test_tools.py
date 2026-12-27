@@ -55,3 +55,18 @@ class Tests(unittest.TestCase):
         self.assertEqual(client.execute('fetch_page', self.args, 'test'), self.reply)
         self.post.assert_called_once()
 
+    def test_setup_examples(self):
+        for cap in ('douyin.trends.list','wechat_mp.accounts.articles.list','xiaohongshu.notes.search'):
+            result=client.execute('describe_api',{'capability':cap},'unused')
+            example=result['setup_example']
+            self.assertEqual(result['content'],self.reply['content'])
+            self.assertEqual(example['reference'],'https://onefeedapi.com/apis/'+cap.replace('.','/')+'/')
+            self.assertTrue(set(example['replace_fields']) <= json.loads(example['params_json']).keys())
+            self.assertNotIn('approved', example['params_json'])
+            self.assertEqual(self.post.call_args.kwargs['headers'],{})
+        self.assertEqual(self.post.call_count,3)
+
+    def test_unknown_or_error_has_no_example(self):
+        self.assertNotIn('setup_example',client.execute('describe_api',{'capability':'test.no_example'},''))
+        self.reply['isError']=True
+        self.assertNotIn('setup_example',client.execute('describe_api',self.args,''))

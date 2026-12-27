@@ -1,5 +1,7 @@
 # Dify 小红书搜索、抖音热榜与公众号文章工作流
 
+[Dify Marketplace](https://marketplace.dify.ai/plugin/onefeedapi/onefeedapi) · [WeChat](workflows/wechat-reading-list.yml) · [RedNote FAQ](workflows/rednote-faq.yml) · [MCP setup](https://onefeedapi.com/integrations/dify/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi)
+
 [English](README.en.md) · [OneFeedAPI](README.md)
 
 选题流程先取一页笔记，把标题和链接交给人工筛选。热榜用于发现话题，公众号目录用于追溯文章来源。分支分别保留原始编号，防止不同平台恰好同名的内容被合并。
