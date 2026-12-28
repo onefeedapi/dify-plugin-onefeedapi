@@ -1,0 +1,114 @@
+kind: app
+version: 0.3.0
+dependencies: []
+app:
+  name: OneFeedAPI · 蒲公英成本变化
+  description: 对齐单一达人、单一标签和同一成本指标，比较首尾有效日期。 留空使用虚构样例。仅处理已有 JSON。
+  mode: workflow
+  icon: 📊
+  icon_background: '#D9FDF1'
+  use_icon_as_answer_icon: false
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 80
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: start
+        title: Input
+        desc: ''
+        selected: false
+        variables:
+        - label: Saved JSON (optional)
+          variable: payload
+          type: paragraph
+          required: false
+          max_length: 65535
+    - id: '2'
+      type: custom
+      position:
+        x: 400
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: code
+        title: 蒲公英成本变化
+        desc: ''
+        selected: false
+        code_language: javascript
+        code: "function main({payload}) {\n const demo=payload == null || String(payload).trim()==='';\n const\
+          \ input=demo ? {\"currency\": \"CNY\", \"metric\": \"cpm\", \"points\": [{\"date\": \"2026-06-02\"\
+          , \"cpm\": \"100\"}, {\"date\": \"2026-06-01\", \"cpm\": \"80\"}]} : JSON.parse(payload);\n if (!input\
+          \ || typeof input!=='object' || Array.isArray(input) || (input.code!=null && input.code!=='ok'))\
+          \ throw Error('Expected a successful JSON object');\n const item=input.data?.item ?? input.data ??\
+          \ input;\n const report=result=>({report:JSON.stringify({demo,...result},null,2)});\n const amount=x=>((typeof\
+          \ x==='number'||typeof x==='string') && /^\\d+(?:\\.\\d+)?$/.test(String(x)) && Number.isFinite(+x))\
+          \ ? +x : null;\n const metric=input.metric??'cpm';\n if(!['cpm','cpv','cpe','shop_visit_cost'].includes(metric)||!Array.isArray(item.points)||!item.currency)throw\
+          \ Error('Expected a metric, currency and points');\n const days=new Map();\n for(const row of item.points){\n\
+          \  if(row?.currency && row.currency!==item.currency)throw Error('Mixed currencies');\n  const day=String(row?.date??'').slice(0,10),value=amount(row?.[metric]);\n\
+          \  if(value===null||!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)||!Number.isFinite(Date.parse(day))||new Date(day).toISOString().slice(0,10)!==day)continue;\n\
+          \  if(days.has(day)&&days.get(day)!==value)throw Error('Conflicting observations for the same day');\n\
+          \  days.set(day,value);\n }\n const dates=[...days.keys()].sort(),first=dates[0],last=dates[dates.length-1],a=days.get(first),b=days.get(last);\n\
+          \ if(dates.length<2)return report({metric,status:'insufficient_points',valid_days:dates.length});\n\
+          \ return report({metric,currency:item.currency,first,from:a,last,to:b,valid_days:dates.length,change:+(b-a).toFixed(6),change_pct:a>0?+((b-a)*100/a).toFixed(2):null});\n\
+          }\n"
+        variables:
+        - variable: payload
+          value_selector:
+          - '1'
+          - payload
+        outputs:
+          report:
+            type: string
+            children: null
+    - id: '3'
+      type: custom
+      position:
+        x: 720
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: end
+        title: Output
+        desc: ''
+        selected: false
+        outputs:
+        - variable: report
+          value_selector:
+          - '2'
+          - report
+    edges:
+    - id: 1-to-2
+      type: custom
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+    - id: 2-to-3
+      type: custom
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

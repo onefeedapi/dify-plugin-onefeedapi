@@ -1,0 +1,113 @@
+kind: app
+version: 0.3.0
+dependencies: []
+app:
+  name: OneFeedAPI · 视频号逐字稿转时间轴
+  description: 将已完成转写的秒数转为毫秒时间轴。处理中只提示等待。 留空使用虚构样例。仅处理已有 JSON。
+  mode: workflow
+  icon: 📊
+  icon_background: '#D9FDF1'
+  use_icon_as_answer_icon: false
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 80
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: start
+        title: Input
+        desc: ''
+        selected: false
+        variables:
+        - label: Saved JSON (optional)
+          variable: payload
+          type: paragraph
+          required: false
+          max_length: 65535
+    - id: '2'
+      type: custom
+      position:
+        x: 400
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: code
+        title: 视频号逐字稿转时间轴
+        desc: ''
+        selected: false
+        code_language: javascript
+        code: "function main({payload}) {\n const demo=payload == null || String(payload).trim()==='';\n const\
+          \ input=demo ? {\"status\": \"done\", \"segments\": [{\"start\": 59.8, \"end\": 61.25, \"text\":\
+          \ \"下一段从这里开始。\"}]} : JSON.parse(payload);\n if (!input || typeof input!=='object' || Array.isArray(input)\
+          \ || (input.code!=null && input.code!=='ok')) throw Error('Expected a successful JSON object');\n\
+          \ const item=input.data?.item ?? input.data ?? input;\n const report=result=>({report:JSON.stringify({demo,...result},null,2)});\n\
+          \ const amount=x=>((typeof x==='number'||typeof x==='string') && /^\\d+(?:\\.\\d+)?$/.test(String(x))\
+          \ && Number.isFinite(+x)) ? +x : null;\n if(item.status==='processing')return report({status:'processing',wait_seconds:amount(item.retry_after_seconds),action:'Keep\
+          \ the original job private. Do not resubmit.'});\n if(item.status && item.status!=='done')throw Error('Transcript\
+          \ is not ready');\n const clock=n=>[Math.floor(n/3600000),Math.floor(n/60000)%60,Math.floor(n/1000)%60].map(x=>String(x).padStart(2,'0')).join(':')+'.'+String(n%1000).padStart(3,'0');\n\
+          \ const segments=item.segments??[];\n if(!Array.isArray(segments))throw Error('Invalid segments');\n\
+          \ const clips=[];\n for(const s of segments){\n  const start=amount(s?.start),end=amount(s?.end);\n\
+          \  if(start===null||end===null||end<=start||typeof s.text!=='string'||!s.text.trim())continue;\n\
+          \  const a=Math.round(start*1000),b=Math.round(end*1000);\n  if(b>a)clips.push({from:clock(a),to:clock(b),duration_ms:b-a,text:s.text.trim()});\n\
+          \ }\n if(!clips.length&&!item.text)throw Error('No transcript or usable segments');\n return report({status:clips.length?'timed':'text_only',skipped:segments.length-clips.length,clips,text:clips.length?undefined:item.text});\n\
+          }\n"
+        variables:
+        - variable: payload
+          value_selector:
+          - '1'
+          - payload
+        outputs:
+          report:
+            type: string
+            children: null
+    - id: '3'
+      type: custom
+      position:
+        x: 720
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: end
+        title: Output
+        desc: ''
+        selected: false
+        outputs:
+        - variable: report
+          value_selector:
+          - '2'
+          - report
+    edges:
+    - id: 1-to-2
+      type: custom
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+    - id: 2-to-3
+      type: custom
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1

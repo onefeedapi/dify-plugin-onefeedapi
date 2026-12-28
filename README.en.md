@@ -1,5 +1,7 @@
 # Search RedNote, read Douyin trends and list WeChat articles in Dify
 
+[视频号时间轴 · 星图报价 · 蒲公英成本 / Three importable Dify workflows](workflows/README.md) · [Download YML](https://github.com/onefeedapi/dify-plugin-onefeedapi/releases/tag/research-workflows-v1)
+
 [Dify Marketplace](https://marketplace.dify.ai/plugin/onefeedapi/onefeedapi) · [WeChat](workflows/wechat-reading-list.yml) · [RedNote FAQ](workflows/rednote-faq.yml) · [MCP setup](https://onefeedapi.com/integrations/dify/?utm_source=github&utm_medium=referral&utm_campaign=dify-plugin-onefeedapi)
 
 [简体中文](README.zh-CN.md) · [OneFeedAPI](README.md)

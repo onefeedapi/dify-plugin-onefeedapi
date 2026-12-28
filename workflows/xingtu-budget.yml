@@ -1,0 +1,112 @@
+kind: app
+version: 0.3.0
+dependencies: []
+app:
+  name: OneFeedAPI · 星图合作报价与预算
+  description: 填写 budget、currency 和 deliverable，按同币种和合作形式核算差额。 留空使用虚构样例。仅处理已有 JSON。
+  mode: workflow
+  icon: 📊
+  icon_background: '#D9FDF1'
+  use_icon_as_answer_icon: false
+workflow:
+  environment_variables: []
+  conversation_variables: []
+  features: {}
+  graph:
+    nodes:
+    - id: '1'
+      type: custom
+      position:
+        x: 80
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: start
+        title: Input
+        desc: ''
+        selected: false
+        variables:
+        - label: Saved JSON (optional)
+          variable: payload
+          type: paragraph
+          required: false
+          max_length: 65535
+    - id: '2'
+      type: custom
+      position:
+        x: 400
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: code
+        title: 星图合作报价与预算
+        desc: ''
+        selected: false
+        code_language: javascript
+        code: "function main({payload}) {\n const demo=payload == null || String(payload).trim()==='';\n const\
+          \ input=demo ? {\"budget\": 5000, \"currency\": \"CNY\", \"deliverable\": \"视频\", \"data\": {\"item\"\
+          : {\"currency\": \"CNY\", \"rates\": [{\"name\": \"图文\", \"amount\": \"3200\"}, {\"name\": \"视频\"\
+          , \"amount\": \"5400\", \"open\": true}]}}} : JSON.parse(payload);\n if (!input || typeof input!=='object'\
+          \ || Array.isArray(input) || (input.code!=null && input.code!=='ok')) throw Error('Expected a successful\
+          \ JSON object');\n const item=input.data?.item ?? input.data ?? input;\n const report=result=>({report:JSON.stringify({demo,...result},null,2)});\n\
+          \ const amount=x=>((typeof x==='number'||typeof x==='string') && /^\\d+(?:\\.\\d+)?$/.test(String(x))\
+          \ && Number.isFinite(+x)) ? +x : null;\n const budget=amount(input.budget);\n if(budget===null||!input.currency||item.currency!==input.currency||!input.deliverable||!Array.isArray(item.rates))throw\
+          \ Error('Supply budget, matching currency, deliverable and rates');\n const quotes=item.rates.filter(x=>x\
+          \ && x.name===input.deliverable).map(x=>{\n  const price=amount(x.amount),delta=price===null?null:Math.round((price-budget)*100)/100;\n\
+          \  const status=x.open===false?'closed':price===null?'ask_for_quote':price>budget?'over_budget':x.open===true?'in_budget':'check_availability';\n\
+          \  return {price,over_budget_by:delta===null?null:Math.max(0,delta),settlement:x.settlement??null,status};\n\
+          \ });\n return report({currency:item.currency,deliverable:input.deliverable,budget,quotes,matched:quotes.length});\n\
+          }\n"
+        variables:
+        - variable: payload
+          value_selector:
+          - '1'
+          - payload
+        outputs:
+          report:
+            type: string
+            children: null
+    - id: '3'
+      type: custom
+      position:
+        x: 720
+        y: 150
+      width: 244
+      height: 100
+      data:
+        type: end
+        title: Output
+        desc: ''
+        selected: false
+        outputs:
+        - variable: report
+          value_selector:
+          - '2'
+          - report
+    edges:
+    - id: 1-to-2
+      type: custom
+      source: '1'
+      target: '2'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+    - id: 2-to-3
+      type: custom
+      source: '2'
+      target: '3'
+      sourceHandle: source
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: end
+        isInIteration: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
